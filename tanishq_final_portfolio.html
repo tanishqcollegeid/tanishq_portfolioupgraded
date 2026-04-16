@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Tanishq Kumar — Marketing & Brand Strategist. MBA Marketing DTU. Targeting Bajaj, KTM, Hero."/>
+<title>Tanishq Kumar | Marketing & Brand Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#080808; --b2:#111; --b3:#181818; --b4:#212121; --b5:#2c2c2c;
+  --white:#f4f0e8; --w2:rgba(244,240,232,.7); --w3:rgba(244,240,232,.38);
+  --w4:rgba(244,240,232,.12); --w5:rgba(244,240,232,.06);
+  --ktm:#ff4d00; --ktm2:rgba(255,77,0,.15);
+  --bajaj:#0f52e0; --bajaj2:rgba(15,82,224,.15);
+  --hero:#f0c800; --hero2:rgba(240,200,0,.15);
+  --green:#22c55e; --green2:rgba(34,197,94,.12);
+  --bdr:rgba(244,240,232,.08); --bdr2:rgba(244,240,232,.15);
+  --mono:'Roboto Mono',monospace;
+  --display:'Anton',sans-serif;
+  --body:'Outfit',sans-serif;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --nav:60px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--body);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--body);cursor:pointer;border:none;background:none}
+
+/* ─── CURSOR (desktop only) ─────────────── */
+#cur,#cur-ring{position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);border-radius:50%;transition:width .2s,height .2s}
+#cur{width:10px;height:10px;background:var(--ktm)}
+#cur-ring{width:34px;height:34px;border:1px solid rgba(255,77,0,.45)}
+@media(hover:none){#cur,#cur-ring{display:none}}
+
+/* ─── LOADER ─────────────────────────────── */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transition:opacity .5s,visibility .5s}
+#loader.out{opacity:0;visibility:hidden}
+.ld-logo{font-family:var(--display);font-size:clamp(2.5rem,8vw,4rem);letter-spacing:.06em}
+.ld-logo em{color:var(--ktm);font-style:normal}
+.ld-bar{width:min(260px,70vw);height:1px;background:var(--b5);position:relative;overflow:hidden}
+.ld-fill{position:absolute;left:0;top:0;height:100%;background:var(--ktm);width:0;animation:ldFill 1.5s var(--ease) forwards}
+@keyframes ldFill{to{width:100%}}
+.ld-txt{font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--w3)}
+
+/* ─── NAV ────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1rem,3vw,2.5rem);border-bottom:1px solid var(--bdr);background:rgba(8,8,8,.93);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.nav-logo{font-family:var(--display);font-size:1.25rem;letter-spacing:.08em;flex-shrink:0}
+.nav-logo em{color:var(--ktm);font-style:normal}
+.nav-center{display:flex;gap:0;border:1px solid var(--bdr)}
+.nav-center a{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--w3);padding:8px clamp(8px,1.5vw,16px);border-right:1px solid var(--bdr);transition:color .15s,background .15s;white-space:nowrap}
+.nav-center a:last-child{border-right:none}
+.nav-center a:hover,.nav-center a.active{color:var(--white);background:var(--w4)}
+.nav-center a.active{color:var(--ktm)}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--ktm);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-hire{font-family:var(--mono);font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:var(--black);background:var(--ktm);padding:7px 16px;transition:background .2s}
+.nav-hire:hover{background:var(--white)}
+
+/* hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--white);transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* mobile nav drawer */
+.mob-nav{display:none;position:fixed;top:var(--nav);left:0;right:0;bottom:0;background:rgba(8,8,8,.97);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem;backdrop-filter:blur(20px)}
+.mob-nav.open{display:flex}
+.mob-nav a{font-family:var(--display);font-size:clamp(2rem,8vw,3rem);text-transform:uppercase;letter-spacing:.04em;color:var(--w3);transition:color .2s}
+.mob-nav a:hover,.mob-nav a.active{color:var(--ktm)}
+
+/* ─── PAGES ──────────────────────────────── */
+.page{display:none;min-height:100vh;padding-top:var(--nav);animation:pgIn .4s var(--ease)}
+.page.active{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ─── SECTION COMMONS ────────────────────── */
+.sec{padding:clamp(3rem,8vw,7rem) clamp(1rem,3vw,2.5rem)}
+.sec-tag{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--w3);margin-bottom:.8rem}
+.sec-tag em{color:var(--ktm);font-style:normal}
+.sec-h{font-family:var(--display);font-size:clamp(2.5rem,6vw,6rem);line-height:.92;text-transform:uppercase;letter-spacing:.01em;margin-bottom:.8rem}
+.sec-sub{font-size:.95rem;font-weight:300;color:var(--w2);max-width:540px;line-height:1.85;margin-bottom:clamp(2rem,5vw,4rem)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* grid helpers */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bdr)}
+@media(max-width:768px){.g2,.g3{grid-template-columns:1fr}}
+
+/* ─── BUTTONS ────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:13px 26px;transition:all .2s;cursor:pointer}
+.btn-primary{color:var(--black);background:var(--ktm);border:none}
+.btn-primary:hover{background:var(--white);transform:translateY(-2px)}
+.btn-outline{color:var(--white);background:transparent;border:1px solid var(--bdr2)}
+.btn-outline:hover{border-color:var(--white);background:var(--w4)}
+
+/* ─── TICKER ─────────────────────────────── */
+.ticker{background:var(--ktm);overflow:hidden;padding:9px 0}
+.tk-inner{display:flex;white-space:nowrap;animation:tk 30s linear infinite}
+.tk-inner span{font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--black);padding:0 2rem;flex-shrink:0}
+.tk-inner span::before{content:'◆';margin-right:1.5rem;font-size:.42rem;opacity:.7}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ════════════════════════════════════════════
+   PAGE: HOME
+════════════════════════════════════════════ */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 clamp(3rem,6vw,5rem);overflow:hidden}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.38;filter:grayscale(35%) contrast(1.1);transform:scale(1.04);animation:hzoom 12s var(--ease) forwards}
+@keyframes hzoom{to{transform:scale(1)}}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.25) 0%,rgba(8,8,8,.1) 35%,rgba(8,8,8,.7) 65%,rgba(8,8,8,1) 100%)}
+.hero-slash{position:absolute;top:0;right:0;width:5px;height:100%;background:var(--ktm)}
+.hero-content{position:relative;z-index:2;padding:0 clamp(1rem,3vw,2.5rem);max-width:920px}
+.hero-eye{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ktm);margin-bottom:1.2rem;opacity:0;animation:fup .8s 1.8s var(--ease) forwards}
+.hero-eye::before{content:'';width:28px;height:1px;background:var(--ktm)}
+.hero-h1{font-family:var(--display);font-size:clamp(4.5rem,13vw,11rem);line-height:.87;text-transform:uppercase;margin-bottom:1.2rem;opacity:0;animation:fup .9s 1.9s var(--ease) forwards}
+.hero-h1 .stroke{-webkit-text-stroke:1.5px var(--white);color:transparent;display:block}
+.hero-h1 .red{color:var(--ktm);display:block}
+.hero-desc{font-size:clamp(.85rem,2vw,1rem);font-weight:300;color:var(--w2);max-width:500px;line-height:1.85;border-left:2px solid var(--ktm);padding-left:1.1rem;margin-bottom:2rem;opacity:0;animation:fup .9s 2.1s var(--ease) forwards}
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--bdr);width:fit-content;margin-bottom:2rem;opacity:0;animation:fup .9s 2.2s var(--ease) forwards}
+.hst{padding:clamp(.7rem,2vw,1rem) clamp(1rem,2.5vw,2rem);border-right:1px solid var(--bdr)}
+.hst:last-child{border-right:none}
+.hst-n{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.4rem);color:var(--white);line-height:1}
+.hst-n em{color:var(--ktm);font-style:normal}
+.hst-l{font-family:var(--mono);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);margin-top:3px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fup .9s 2.3s var(--ease) forwards}
+@keyframes fup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* home brand cards */
+.home-brands{padding:clamp(3rem,6vw,5rem) clamp(1rem,3vw,2.5rem);background:var(--b2);border-top:1px solid var(--bdr)}
+.brand-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bdr)}
+@media(max-width:640px){.brand-cards{grid-template-columns:1fr}}
+.bc{position:relative;overflow:hidden;background:var(--b2)}
+.bc-img{position:relative;overflow:hidden}
+.bc-img img{aspect-ratio:3/4;transition:transform .7s var(--ease),filter .5s;filter:grayscale(25%)}
+@media(max-width:640px){.bc-img img{aspect-ratio:16/9}}
+.bc:hover .bc-img img{transform:scale(1.06);filter:grayscale(0%)}
+.bc-top{position:absolute;top:0;left:0;right:0;height:3px}
+.bc-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.95) 0%,rgba(8,8,8,.25) 55%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1rem,3vw,1.8rem)}
+.bc-name{font-family:var(--display);font-size:clamp(2.5rem,5vw,3.5rem);line-height:1;margin-bottom:4px}
+.bc-tag{font-family:var(--mono);font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--w3);margin-bottom:.6rem}
+.bc-desc{font-size:.82rem;font-weight:300;color:var(--w2);line-height:1.6;margin-bottom:.8rem}
+.bc-lnk{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.54rem;letter-spacing:.13em;text-transform:uppercase;padding:6px 12px;border:1px solid;transition:all .2s;width:fit-content}
+
+/* ════════════════════════════════════════════
+   PAGE: CASES
+════════════════════════════════════════════ */
+.cases-hero{background:var(--b2);padding:clamp(2.5rem,6vw,5rem) clamp(1rem,3vw,2.5rem);border-bottom:1px solid var(--bdr)}
+.cases-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr)}
+@media(max-width:700px){.cases-grid{grid-template-columns:1fr}}
+.case-c{background:var(--black);padding:clamp(1.5rem,3vw,2.8rem) clamp(1.2rem,2.5vw,2.5rem);position:relative;overflow:hidden;transition:background .25s}
+.case-c:hover{background:var(--b2)}
+.case-c::before{content:'';position:absolute;left:0;top:0;width:3px;height:0;transition:height .4s var(--ease)}
+.case-c:hover::before{height:100%}
+.cc-k::before{background:var(--ktm)}.cc-b::before{background:var(--bajaj)}.cc-g::before{background:var(--w3)}
+.case-n{font-family:var(--display);font-size:6rem;color:rgba(255,255,255,.03);position:absolute;top:.8rem;right:1.2rem;line-height:1;pointer-events:none}
+.case-cat{font-family:var(--mono);font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.8rem}
+.cat-k{color:var(--ktm)}.cat-b{color:var(--bajaj)}.cat-h{color:var(--hero)}.cat-g{color:var(--w3)}
+.case-title{font-family:var(--display);font-size:clamp(1.4rem,3vw,2rem);text-transform:uppercase;letter-spacing:.02em;line-height:1;color:var(--white);margin-bottom:.9rem}
+.case-body{font-size:.87rem;font-weight:300;color:var(--w2);line-height:1.8;margin-bottom:1.5rem;max-width:460px}
+.case-metrics{display:flex;gap:clamp(1rem,3vw,2rem);flex-wrap:wrap;padding-top:1.2rem;border-top:1px solid var(--bdr)}
+.cm-v{font-family:var(--display);font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1;color:var(--white)}
+.cm-v em{font-style:normal}
+.em-k{color:var(--ktm)}.em-b{color:var(--bajaj)}.em-h{color:var(--hero)}
+.cm-l{font-family:var(--mono);font-size:.52rem;letter-spacing:.11em;text-transform:uppercase;color:var(--w3);margin-top:3px}
+
+/* ════════════════════════════════════════════
+   PAGE: CAMPAIGNS
+════════════════════════════════════════════ */
+.camps-hero{padding:clamp(2.5rem,6vw,5rem) clamp(1rem,3vw,2.5rem);background:var(--b3);border-bottom:1px solid var(--bdr)}
+.brand-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--bdr);margin-bottom:clamp(1.5rem,4vw,3rem)}
+.btab{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--w3);padding:13px clamp(12px,2vw,24px);border:none;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;transition:all .2s}
+.btab:hover{color:var(--white)}
+.btab.ak{color:var(--ktm);border-bottom-color:var(--ktm)}
+.btab.ab{color:var(--bajaj);border-bottom-color:var(--bajaj)}
+.btab.ah{color:var(--hero);border-bottom-color:var(--hero)}
+.bdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.camp-panel{display:none}
+.camp-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:start}
+@media(max-width:768px){.camp-panel.show{grid-template-columns:1fr}}
+.ci-outer{position:relative;overflow:hidden;border:1px solid var(--bdr)}
+.ci-outer img{aspect-ratio:4/3;transition:transform .7s var(--ease)}
+.ci-outer:hover img{transform:scale(1.04)}
+.ci-label{position:absolute;bottom:0;left:0;right:0;padding:1.2rem 1.5rem;background:linear-gradient(to top,rgba(8,8,8,.95) 0%,transparent 100%)}
+.cil-tag{font-family:var(--mono);font-size:.53rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
+.cil-title{font-family:var(--display);font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em;line-height:1}
+.ci-outer2{position:relative;overflow:hidden;border:1px solid var(--bdr);margin-top:1px}
+.ci-outer2 img{aspect-ratio:16/8;transition:transform .7s var(--ease)}
+.ci-outer2:hover img{transform:scale(1.04)}
+.ci2-label{position:absolute;bottom:0;left:0;right:0;padding:1rem 1.4rem;background:linear-gradient(to top,rgba(8,8,8,.95) 0%,transparent 100%)}
+.ci2-eye{font-family:var(--mono);font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px}
+.ci2-val{font-size:.82rem;font-weight:500;color:var(--white)}
+.camp-h{font-family:var(--display);font-size:clamp(2.5rem,5vw,4.5rem);text-transform:uppercase;line-height:.9;margin-bottom:.7rem}
+.camp-tag{font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--w3);margin-bottom:1.2rem}
+.camp-brief{background:var(--b4);border:1px solid var(--bdr);padding:1.3rem 1.5rem;margin-bottom:.8rem}
+.cb-l{font-family:var(--mono);font-size:.53rem;letter-spacing:.18em;text-transform:uppercase;color:var(--w3);margin-bottom:.5rem}
+.cb-v{font-size:.88rem;font-weight:300;color:var(--w2);line-height:1.7}
+.cw-title{font-family:var(--mono);font-size:.53rem;letter-spacing:.18em;text-transform:uppercase;color:var(--w3);margin:.8rem 0}
+.cw-row{display:grid;grid-template-columns:68px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--bdr);align-items:start}
+.cw-lbl{font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.cw-k{color:var(--ktm)}.cw-b{color:var(--bajaj)}.cw-h{color:var(--hero)}
+.cw-v{font-size:.83rem;font-weight:300;color:var(--w2);line-height:1.65}
+
+/* ════════════════════════════════════════════
+   PAGE: CONTENT GUIDE (full playbook)
+════════════════════════════════════════════ */
+.guide-page{background:var(--black)}
+.guide-hero{padding:clamp(2.5rem,6vw,5rem) clamp(1rem,3vw,2.5rem);background:var(--b2);border-bottom:1px solid var(--bdr)}
+.guide-sec{padding:clamp(2rem,5vw,4.5rem) clamp(1rem,3vw,2.5rem);border-bottom:1px solid var(--bdr)}
+.guide-sec:last-child{border-bottom:none}
+.ch-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.8rem;padding-bottom:.7rem;border-bottom:1px solid var(--bdr)}
+.ch-num{font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;color:var(--ktm);text-transform:uppercase}
+.ch-title{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.8rem);text-transform:uppercase;letter-spacing:.02em}
+
+/* item list */
+.item-list{display:flex;flex-direction:column;gap:1px;background:var(--bdr)}
+.item{background:var(--b2);padding:clamp(1.2rem,2.5vw,1.8rem) clamp(1rem,2vw,2rem);display:grid;grid-template-columns:minmax(120px,180px) 1fr 110px;gap:clamp(.8rem,2vw,2rem);align-items:start;transition:background .15s}
+@media(max-width:640px){.item{grid-template-columns:1fr;gap:.6rem}}
+.item:hover{background:var(--b3)}
+.item-brand{font-family:var(--mono);font-size:.53rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
+.ib-k{color:var(--ktm)}.ib-b{color:var(--bajaj)}.ib-h{color:var(--hero)}.ib-g{color:var(--green)}
+.item-type{font-size:.77rem;color:var(--w3);font-weight:300}
+.item-title{font-family:var(--display);font-size:clamp(1.1rem,2.5vw,1.4rem);text-transform:uppercase;letter-spacing:.03em;color:var(--white);line-height:1.1;margin-bottom:.4rem}
+.item-desc{font-size:.84rem;font-weight:300;color:var(--w2);line-height:1.75}
+.item-dels{margin-top:.6rem;display:flex;flex-wrap:wrap;gap:4px}
+.del{font-family:var(--mono);font-size:.5rem;letter-spacing:.09em;padding:3px 7px;border:1px solid var(--bdr2);color:var(--w3);text-transform:uppercase}
+.pp{font-family:var(--mono);font-size:.52rem;letter-spacing:.09em;text-transform:uppercase;padding:5px 9px;display:block;text-align:center;border:1px solid;white-space:nowrap}
+.pp-now{color:var(--ktm);border-color:rgba(255,77,0,.4);background:rgba(255,77,0,.07)}
+.pp-month{color:var(--bajaj);border-color:rgba(15,82,224,.4);background:rgba(15,82,224,.07)}
+.pp-quarter{color:var(--hero);border-color:rgba(240,200,0,.4);background:rgba(240,200,0,.07)}
+.pp-ongoing{color:var(--green);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.06)}
+.effort{font-family:var(--mono);font-size:.5rem;color:var(--w3);margin-top:5px;text-align:center}
+@media(max-width:640px){.pp,.effort{display:inline-block;margin-top:.5rem}}
+
+/* keyword table */
+.kw-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.kw-table{width:100%;border-collapse:collapse;min-width:500px}
+.kw-table th{font-family:var(--mono);font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--w3);padding:9px 12px;border-bottom:1px solid var(--bdr);background:var(--b2);text-align:left;white-space:nowrap}
+.kw-table td{font-size:.82rem;color:var(--w2);padding:10px 12px;border-bottom:1px solid var(--bdr);font-weight:300}
+.kw-table tr:hover td{background:var(--b3)}
+.vol-h{color:var(--green)}.vol-m{color:var(--hero)}.vol-l{color:var(--ktm)}
+
+/* caption cards */
+.cap-card{background:var(--b2);border:1px solid var(--bdr);padding:1.4rem 1.5rem;margin-bottom:1px}
+.cap-brand{font-family:var(--mono);font-size:.53rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.5rem}
+.cap-concept{font-size:.77rem;color:var(--w3);margin-bottom:.7rem;font-style:italic}
+.cap-body{font-size:.9rem;color:var(--white);line-height:1.85;border-left:2px solid var(--bdr2);padding-left:1rem}
+.cap-tags{margin-top:.7rem;font-family:var(--mono);font-size:.58rem;color:var(--w3);letter-spacing:.05em;line-height:1.7}
+
+/* brand strategy table */
+.bs-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bs-table{width:100%;border-collapse:collapse;min-width:540px}
+.bs-table th{font-family:var(--mono);font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--w3);padding:10px 14px;border-bottom:1px solid var(--bdr);background:var(--b2);text-align:left}
+.bs-table td{font-size:.82rem;font-weight:300;color:var(--w2);padding:12px 14px;border-bottom:1px solid var(--bdr);vertical-align:top;line-height:1.6}
+.bs-table tr:hover td{background:var(--b3)}
+.bs-table td:first-child{font-family:var(--display);font-size:1.15rem;text-transform:uppercase;letter-spacing:.06em}
+
+/* tip box */
+.tip{border-left:3px solid var(--ktm);background:var(--b3);padding:1.1rem 1.4rem;margin-top:1.4rem}
+.tip.tb{border-color:var(--bajaj)}.tip.th{border-color:var(--hero)}.tip.tg{border-color:var(--green)}
+.tip-lbl{font-family:var(--mono);font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ktm);margin-bottom:.4rem}
+.tip.tb .tip-lbl{color:var(--bajaj)}.tip.th .tip-lbl{color:var(--hero)}.tip.tg .tip-lbl{color:var(--green)}
+.tip-body{font-size:.85rem;font-weight:300;color:var(--w2);line-height:1.7}
+
+/* ════════════════════════════════════════════
+   PAGE: CONTACT (with skills, teardown)
+════════════════════════════════════════════ */
+/* teardown */
+.tear-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bdr)}
+@media(max-width:700px){.tear-grid{grid-template-columns:1fr}}
+.tc{background:var(--black);padding:clamp(1.5rem,3vw,2.2rem) clamp(1.2rem,2.5vw,2rem);position:relative;overflow:hidden}
+.tc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.tc:hover::after{transform:scaleX(1)}
+.tc.tk::after{background:var(--ktm)}.tc.tb::after{background:var(--bajaj)}.tc.th::after{background:var(--hero)}
+.tc-name{font-family:var(--display);font-size:clamp(2.5rem,5vw,3.5rem);text-transform:uppercase;letter-spacing:.04em;line-height:1;margin-bottom:3px}
+.tc-pos{font-family:var(--mono);font-size:.54rem;letter-spacing:.13em;text-transform:uppercase;color:var(--w3);margin-bottom:1.4rem}
+.tc-row{margin-bottom:.9rem}
+.tc-lbl{font-family:var(--mono);font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
+.lg{color:#4ade80}.lr{color:#f87171}.la{color:#fbbf24}
+.tc-val{font-size:.83rem;font-weight:300;color:var(--w2);line-height:1.65}
+.tc-move{margin-top:1.4rem;padding:.9rem 1.1rem;border-left:2px solid}
+.tc-move.k{border-color:var(--ktm);background:var(--ktm2)}.tc-move.b{border-color:var(--bajaj);background:var(--bajaj2)}.tc-move.h{border-color:var(--hero);background:var(--hero2)}
+.tc-move-lbl{font-family:var(--mono);font-size:.51rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
+.tc-move-lbl.k{color:var(--ktm)}.tc-move-lbl.b{color:var(--bajaj)}.tc-move-lbl.h{color:var(--hero)}
+.tc-move-val{font-size:.83rem;font-weight:400;color:var(--white);line-height:1.65}
+
+/* skills */
+.skills-wrap{display:grid;grid-template-columns:1fr 1fr;background:var(--b2);border-top:1px solid var(--bdr)}
+@media(max-width:700px){.skills-wrap{grid-template-columns:1fr}}
+.sk-l{padding:clamp(2.5rem,5vw,5rem) clamp(1rem,3vw,2.5rem);border-right:1px solid var(--bdr)}
+@media(max-width:700px){.sk-l{border-right:none;border-bottom:1px solid var(--bdr)}}
+.sk-r{padding:clamp(2.5rem,5vw,5rem) clamp(1rem,3vw,2.5rem)}
+.skill-row{margin-bottom:1.6rem}
+.skill-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.sname{font-family:var(--mono);font-size:.61rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white)}
+.spct{font-family:var(--display);font-size:1.05rem;color:var(--ktm)}
+.s-track{height:1.5px;background:var(--bdr2)}
+.s-fill{height:100%;background:var(--ktm);transform:scaleX(0);transform-origin:left;transition:transform 1.3s var(--ease)}
+.sf-b{background:var(--bajaj)}.sf-h{background:var(--hero)}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:1px;background:var(--bdr);border:1px solid var(--bdr);margin-top:1.5rem}
+.tool-c{background:var(--b2);font-family:var(--mono);font-size:.54rem;letter-spacing:.09em;text-transform:uppercase;color:var(--w3);padding:9px 10px;text-align:center;transition:all .2s}
+.tool-c:hover{background:var(--b3);color:var(--white)}
+.edu-row{padding:1.1rem 0;border-bottom:1px solid var(--bdr)}
+.edu-t{font-family:var(--display);font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.edu-s{font-family:var(--mono);font-size:.53rem;letter-spacing:.11em;text-transform:uppercase;color:var(--w3)}
+
+/* contact panel */
+.ct-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:55vh;background:var(--black);border-top:1px solid var(--bdr)}
+@media(max-width:700px){.ct-wrap{grid-template-columns:1fr}}
+.ct-l{padding:clamp(3rem,6vw,6rem) clamp(1rem,3vw,2.5rem);position:relative;overflow:hidden;border-right:1px solid var(--bdr);display:flex;flex-direction:column;justify-content:center}
+@media(max-width:700px){.ct-l{border-right:none;border-bottom:1px solid var(--bdr)}}
+.ct-l::before{content:'HIRED';font-family:var(--display);font-size:20vw;color:rgba(255,255,255,.02);position:absolute;bottom:-1rem;left:-1rem;line-height:1;pointer-events:none}
+.ct-r{padding:clamp(3rem,6vw,6rem) clamp(1rem,3vw,2.5rem);display:flex;flex-direction:column;justify-content:center}
+.ct-link{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid var(--bdr);text-decoration:none;color:var(--white);transition:padding-left .2s}
+.ct-link:hover{padding-left:8px}
+.ctl-lbl{font-family:var(--mono);font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--w3);min-width:75px}
+.ctl-val{font-size:.92rem;font-weight:400}
+.ctl-arr{margin-left:auto;color:var(--ktm);font-size:1rem;transition:transform .2s}
+.ct-link:hover .ctl-arr{transform:translateX(5px)}
+.status-row{display:flex;gap:1px;background:var(--bdr);border:1px solid var(--bdr);margin-top:2rem;flex-wrap:wrap}
+.st-cell{background:var(--b2);padding:1.1rem 1.3rem;flex:1;text-align:center;min-width:80px}
+.st-v{font-family:var(--display);font-size:1.7rem;line-height:1;margin-bottom:3px}
+.st-l{font-family:var(--mono);font-size:.5rem;letter-spacing:.11em;text-transform:uppercase;color:var(--w3)}
+
+/* footer */
+footer{background:var(--b2);border-top:1px solid var(--bdr);padding:1.6rem clamp(1rem,3vw,2.5rem);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.ft-l,.ft-r{font-family:var(--mono);font-size:.54rem;letter-spacing:.11em;text-transform:uppercase;color:var(--w3)}
+.ft-r a{color:var(--w3);margin-left:1.2rem;transition:color .2s}
+.ft-r a:hover{color:var(--ktm)}
+
+/* ─── FAMOUS CAMPAIGNS ───────────────────── */
+.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bdr)}
+@media(max-width:700px){.fc-grid{grid-template-columns:1fr}}
+.fc-card{position:relative;overflow:hidden;background:var(--black)}
+.fc-card.wide{grid-column:span 2}
+@media(max-width:700px){.fc-card.wide{grid-column:span 1}}
+.fc-img{position:relative;overflow:hidden}
+.fc-img img{transition:transform .8s var(--ease),filter .5s;filter:saturate(.85)}
+.fc-card:hover .fc-img img{transform:scale(1.05);filter:saturate(1)}
+.fc-img.tall img{aspect-ratio:3/4}
+.fc-img.wide-img img{aspect-ratio:16/7}
+.fc-img.sq img{aspect-ratio:1}
+@media(max-width:700px){.fc-img.tall img,.fc-img.sq img{aspect-ratio:16/9}}
+.fc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.93) 0%,rgba(8,8,8,.2) 55%,transparent 100%);padding:clamp(1.2rem,2.5vw,1.8rem);display:flex;flex-direction:column;justify-content:flex-end}
+.fc-brand{font-family:var(--mono);font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px}
+.fc-title{font-family:var(--display);font-size:clamp(1.3rem,2.5vw,1.8rem);text-transform:uppercase;letter-spacing:.04em;line-height:1;margin-bottom:5px}
+.fc-desc{font-size:.78rem;font-weight:300;color:var(--w2);line-height:1.5}
+.fc-year{position:absolute;top:1rem;right:1rem;font-family:var(--mono);font-size:.52rem;letter-spacing:.12em;padding:4px 9px;background:rgba(8,8,8,.7);color:var(--w3);border:1px solid var(--bdr)}
+
+/* ─── RESUME BULLETS ─────────────────────── */
+.bullets-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr)}
+@media(max-width:700px){.bullets-grid{grid-template-columns:1fr}}
+.bcrd{background:var(--b2);padding:clamp(1.5rem,3vw,2.2rem) clamp(1.2rem,2.5vw,2rem);position:relative;overflow:hidden;transition:background .2s}
+.bcrd:hover{background:var(--b3)}
+.bcrd::before{content:attr(data-n);position:absolute;top:1rem;right:1.2rem;font-family:var(--display);font-size:5rem;color:rgba(255,255,255,.03);line-height:1;pointer-events:none}
+.bcrd-co{font-family:var(--mono);font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.7rem}
+.bcrd-txt{font-size:.9rem;font-weight:400;color:var(--white);line-height:1.8;margin-bottom:1rem}
+.bcrd-txt strong{font-weight:500}
+.bcrd-kpi{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.59rem;letter-spacing:.09em;padding:5px 11px;border:1px solid}
+.bcrd-kpi::before{content:'▶';font-size:.46rem}
+.bkpi-k{color:var(--ktm);border-color:rgba(255,77,0,.3)}
+.bkpi-b{color:var(--bajaj);border-color:rgba(15,82,224,.3)}
+.bkpi-g{color:var(--w3);border-color:var(--bdr)}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">T<em>.</em>KUMAR</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+  <div class="ld-txt" id="ld-txt">Initialising</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" onclick="goPage('home');return false">T<em>.</em>KUMAR</a>
+  <div class="nav-center" id="nav-links">
+    <a href="#" onclick="goPage('home');return false" data-page="home">Home</a>
+    <a href="#" onclick="goPage('cases');return false" data-page="cases">Cases</a>
+    <a href="#" onclick="goPage('campaigns');return false" data-page="campaigns">Campaigns</a>
+    <a href="#" onclick="goPage('guide');return false" data-page="guide">Playbook</a>
+    <a href="#" onclick="goPage('resume');return false" data-page="resume">Resume</a>
+    <a href="#" onclick="goPage('contact');return false" data-page="contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-dot"></div>
+    <a href="mailto:ktanishqq17@gmail.com" class="nav-hire">Hire Me →</a>
+    <button class="hamburger" id="ham" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mob-nav">
+  <a href="#" onclick="goPage('home');closeMob();return false" data-page="home">Home</a>
+  <a href="#" onclick="goPage('cases');closeMob();return false" data-page="cases">Cases</a>
+  <a href="#" onclick="goPage('campaigns');closeMob();return false" data-page="campaigns">Campaigns</a>
+  <a href="#" onclick="goPage('guide');closeMob();return false" data-page="guide">Playbook</a>
+  <a href="#" onclick="goPage('resume');closeMob();return false" data-page="resume">Resume</a>
+  <a href="#" onclick="goPage('contact');closeMob();return false" data-page="contact">Contact</a>
+</div>
+
+<!-- ═══════════ PAGE: HOME ═══════════ -->
+<div class="page active" id="pg-home">
+
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/KTM_Duke_390_2013_01.jpg/1280px-KTM_Duke_390_2013_01.jpg" alt="KTM 390 Duke" onerror="this.parentElement.style.background='#181818'"/>
+      <div class="hero-ov"></div>
+    </div>
+    <div class="hero-slash"></div>
+    <div class="hero-content">
+      <div class="hero-eye">MBA Marketing · DTU Delhi · 2026</div>
+      <h1 class="hero-h1">TANI<span class="stroke">SHQ</span><span class="red">KUMAR</span></h1>
+      <p class="hero-desc">Brand strategist, content architect, and growth marketer with a genuine obsession for motorcycles. Revenue-proven, SEO-driven, and targeting high-impact marketing roles at India's leading two-wheeler brands.</p>
+      <div class="hero-stats">
+        <div class="hst"><div class="hst-n"><span class="cnt" data-t="42">0</span><em>%</em></div><div class="hst-l">Revenue Lift · Xindus</div></div>
+        <div class="hst"><div class="hst-n"><span class="cnt" data-t="67">0</span><em>%</em></div><div class="hst-l">Conversion Lift · UNIVO</div></div>
+        <div class="hst"><div class="hst-n"><span class="cnt" data-t="100">0</span><em>+</em></div><div class="hst-l">Content Published</div></div>
+        <div class="hst"><div class="hst-n">15<em>+</em></div><div class="hst-l">Page 1 Rankings</div></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#" class="btn btn-primary" onclick="goPage('cases');return false">View Case Studies →</a>
+        <a href="#" class="btn btn-outline" onclick="goPage('campaigns');return false">See Campaigns</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="tk-inner">
+      <span>Bajaj Auto</span><span>KTM India</span><span>Hero MotoCorp</span><span>Royal Enfield</span><span>TVS Motors</span><span>Content Strategy</span><span>SEO & SEM</span><span>Brand Marketing</span><span>Growth Analytics</span><span>HubSpot CRM</span><span>Power BI</span><span>MBA Marketing DTU</span><span>₹6L→₹8.5L Revenue</span>
+      <span>Bajaj Auto</span><span>KTM India</span><span>Hero MotoCorp</span><span>Royal Enfield</span><span>TVS Motors</span><span>Content Strategy</span><span>SEO & SEM</span><span>Brand Marketing</span><span>Growth Analytics</span><span>HubSpot CRM</span><span>Power BI</span><span>MBA Marketing DTU</span><span>₹6L→₹8.5L Revenue</span>
+    </div>
+  </div>
+
+  <div class="home-brands">
+    <div class="sec-tag rv"><em>//</em> 01 — Target Brands</div>
+    <h2 class="sec-h rv">Brands I Want<br>to Build</h2>
+    <div class="brand-cards">
+      <div class="bc rv">
+        <div class="bc-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/KTM_Duke_390_2013_01.jpg/800px-KTM_Duke_390_2013_01.jpg" alt="KTM 390 Duke" onerror="this.parentElement.style.background='#1a1a1a'"/></div>
+        <div class="bc-top" style="background:var(--ktm)"></div>
+        <div class="bc-over">
+          <div class="bc-name" style="color:var(--ktm)">KTM</div>
+          <div class="bc-tag">Performance · Youth · Identity</div>
+          <div class="bc-desc">India's boldest performance brand needs content that sells identity, not specs.</div>
+          <a href="#" class="bc-lnk" style="color:var(--ktm);border-color:rgba(255,77,0,.4)" onclick="goPage('campaigns');return false">View Campaign →</a>
+        </div>
+      </div>
+      <div class="bc rv d1">
+        <div class="bc-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Bajaj_Pulsar_NS200.jpg/800px-Bajaj_Pulsar_NS200.jpg" alt="Bajaj Pulsar" onerror="this.parentElement.style.background='#0a0f1e'"/></div>
+        <div class="bc-top" style="background:var(--bajaj)"></div>
+        <div class="bc-over">
+          <div class="bc-name" style="color:var(--bajaj)">BAJAJ</div>
+          <div class="bc-tag">Heritage · Mass Premium · Repositioning</div>
+          <div class="bc-desc">The Pulsar is India's most recognised performance name with a perception gap I can bridge.</div>
+          <a href="#" class="bc-lnk" style="color:var(--bajaj);border-color:rgba(15,82,224,.4)" onclick="goPage('campaigns');return false">View Campaign →</a>
+        </div>
+      </div>
+      <div class="bc rv d2">
+        <div class="bc-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Hero_Splendor_Plus_i3S.jpg/800px-Hero_Splendor_Plus_i3S.jpg" alt="Hero Splendor" onerror="this.parentElement.style.background='#0f0e00'"/></div>
+        <div class="bc-top" style="background:var(--hero)"></div>
+        <div class="bc-over">
+          <div class="bc-name" style="color:var(--hero)">HERO</div>
+          <div class="bc-tag">Mass Market · Vernacular · SEO</div>
+          <div class="bc-desc">Hero sells India's most-used bike with one of its weakest digital presences.</div>
+          <a href="#" class="bc-lnk" style="color:var(--hero);border-color:rgba(240,200,0,.4)" onclick="goPage('campaigns');return false">View Campaign →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="ft-l">© 2025 Tanishq Kumar · Marketing & Brand Portfolio</span>
+    <div class="ft-r">
+      <a href="#" onclick="goPage('cases');return false">Cases</a>
+      <a href="#" onclick="goPage('campaigns');return false">Campaigns</a>
+      <a href="#" onclick="goPage('contact');return false">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════ PAGE: CASES ═══════════ -->
+<div class="page" id="pg-cases">
+  <div class="cases-hero">
+    <div class="sec-tag rv"><em>//</em> 02 — Proven Work</div>
+    <h2 class="sec-h rv">Real Work.<br>Real Numbers.</h2>
+    <p class="sec-sub rv d1">Four campaigns I owned, measured, and can walk through in any interview. Every number is real and verifiable.</p>
+  </div>
+  <div class="cases-grid">
+    <div class="case-c cc-k rv"><div class="case-n">01</div>
+      <div class="case-cat cat-k">Xindus Trade Networks · Revenue Ownership</div>
+      <div class="case-title">IndiaPost × Xindus: ₹6L → ₹8.5L</div>
+      <p class="case-body">Took full ownership of the IndiaPost × Xindus revenue partnership when weekly revenue plateaued at ₹6L. Diagnosed client adoption blockers via outreach calls, redesigned the activation sequence, designed WhatsApp campaign creatives in-house, and ran targeted campaigns end-to-end. Revenue grew to ₹8.5L/week within 30 days — a 42% lift. No external agency. No extra budget. Pure strategy and execution.</p>
+      <div class="case-metrics">
+        <div><div class="cm-v"><em class="em-k">₹8.5L</em></div><div class="cm-l">Weekly Revenue Peak</div></div>
+        <div><div class="cm-v"><em class="em-k">42%</em></div><div class="cm-l">Growth in 30 Days</div></div>
+        <div><div class="cm-v"><em class="em-k">₹3.5L</em></div><div class="cm-l">Campaign Revenue</div></div>
+      </div>
+    </div>
+    <div class="case-c cc-b rv d1"><div class="case-n">02</div>
+      <div class="case-cat cat-b">UNIVO EdTech · Analytics & Funnel</div>
+      <div class="case-title">12% → 20%: Power BI Funnel Rebuild</div>
+      <p class="case-body">500+ counsellors. No funnel visibility. 12% conversion rate. Sole-built a Power BI dashboard from scratch mapping the complete lead-to-conversion journey, exposing idle time as the primary drag. Ran a time & motion study. Conversion moved from 12% to 20% — a 67% relative improvement. Idle time halved from 20% to under 10%.</p>
+      <div class="case-metrics">
+        <div><div class="cm-v"><em class="em-b">67%</em></div><div class="cm-l">Relative Conversion Lift</div></div>
+        <div><div class="cm-v"><em class="em-b">500+</em></div><div class="cm-l">Counsellors Tracked</div></div>
+        <div><div class="cm-v"><em class="em-b">50%</em></div><div class="cm-l">Idle Time Cut</div></div>
+      </div>
+    </div>
+    <div class="case-c cc-g rv"><div class="case-n">03</div>
+      <div class="case-cat cat-g">AIIOS · SEO Strategy</div>
+      <div class="case-title">Page 1 in 6 Months: SEO Engine</div>
+      <p class="case-body">Built the entire SEO and content strategy from scratch. Keyword research via SEMrush + Ahrefs, full editorial calendar, 100+ pieces produced, performance tracking via Google Search Console. Traffic grew ~20% in 6 months. Multiple pages hit Page 1 nationally — one article reached top 3 in its category. All organic, zero paid search.</p>
+      <div class="case-metrics">
+        <div><div class="cm-v">100<em class="em-k">+</em></div><div class="cm-l">Articles Published</div></div>
+        <div><div class="cm-v">20<em class="em-k">%</em></div><div class="cm-l">Traffic Growth</div></div>
+        <div><div class="cm-v">15<em class="em-k">+</em></div><div class="cm-l">Page 1 Keywords</div></div>
+      </div>
+    </div>
+    <div class="case-c cc-g rv d1"><div class="case-n">04</div>
+      <div class="case-cat cat-g">Xindus · No-Code Tooling</div>
+      <div class="case-title">3 Client Tools. Zero Dev Budget.</div>
+      <p class="case-body">Identified clients needed a rates calculator and compliance dashboard — tools that didn't exist. Used AI-assisted development to build both, deployed on Netlify publicly. Also built a Periscope automated ticketing system for CS team. No technical background. No developers. No budget. Just problem-identification and execution.</p>
+      <div class="case-metrics">
+        <div><div class="cm-v">3<em class="em-k">+</em></div><div class="cm-l">Tools Built & Live</div></div>
+        <div><div class="cm-v">₹0</div><div class="cm-l">External Dev Cost</div></div>
+        <div><div class="cm-v"><em class="em-k">Live</em></div><div class="cm-l">On Netlify</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Famous campaigns section on cases page -->
+  <div class="sec" style="background:var(--b2);border-top:1px solid var(--bdr)">
+    <div class="sec-tag rv"><em>//</em> Campaigns That Moved the Market</div>
+    <h2 class="sec-h rv">Famous Work<br>I Study & Learn From</h2>
+    <p class="sec-sub rv d1">The iconic campaigns I reverse-engineer to build better strategies for my own brand concepts.</p>
+  </div>
+  <div class="fc-grid">
+    <div class="fc-card wide rv">
+      <div class="fc-img wide-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/KTM_990_SuperDuke_R.jpg/1280px-KTM_990_SuperDuke_R.jpg" alt="KTM Ready to Race" onerror="this.parentElement.style.background='#1a0a00'"/></div>
+      <div class="fc-ov"><div class="fc-brand cat-k">KTM India · Most Iconic</div><div class="fc-title">READY TO RACE — Global Identity Platform</div><div class="fc-desc">"Ready to Race" works because it's not about a product feature — it's a declaration of intent. KTM turned motorsport heritage into a buyer identity badge. Every content piece flows from this line. My lesson: the best brand lines aren't descriptions of a product. They're invitations to become someone.</div></div>
+      <div class="fc-year">Ongoing</div>
+    </div>
+    <div class="fc-card rv">
+      <div class="fc-img tall"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Bajaj_Pulsar_NS200.jpg/800px-Bajaj_Pulsar_NS200.jpg" alt="Bajaj Definitely Male" onerror="this.parentElement.style.background='#00081a'"/></div>
+      <div class="fc-ov"><div class="fc-brand cat-b">Bajaj Auto · Heritage</div><div class="fc-title">DEFINITELY MALE — Pulsar's Original Positioning</div><div class="fc-desc">Bajaj's 2001 Pulsar launch was a masterclass in segmentation. It didn't try to appeal to everyone — it made one bold identity claim and owned it. The brand needs that same courage for the NS400 era. My "The Original Bold" concept is built directly on this foundation.</div></div>
+      <div class="fc-year">2001</div>
+    </div>
+    <div class="fc-card rv d1">
+      <div class="fc-img sq"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Hero_Splendor_Plus_i3S.jpg/800px-Hero_Splendor_Plus_i3S.jpg" alt="Hero campaign" onerror="this.parentElement.style.background='#0f0e00'"/></div>
+      <div class="fc-ov"><div class="fc-brand cat-h">Hero MotoCorp · Mass Market Classic</div><div class="fc-title">FILL IT, SHUT IT, FORGET IT</div><div class="fc-desc">One of India's most recalled automotive taglines — because it spoke exactly to what the buyer cared about. Not horsepower, not design, but practical daily value. My vernacular content strategy for Hero is built on this same insight: speak the buyer's truth, not the brand's ego.</div></div>
+      <div class="fc-year">1990s</div>
+    </div>
+    <div class="fc-card wide rv">
+      <div class="fc-img wide-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Hero_Karizma_XMR_210.jpg/1280px-Hero_Karizma_XMR_210.jpg" alt="Hero Hum Mein Hai Hero" onerror="this.parentElement.style.background='#0f0e00'"/></div>
+      <div class="fc-ov"><div class="fc-brand cat-h">Hero MotoCorp · Brand Identity Relaunch</div><div class="fc-title">HUM MEIN HAI HERO — Post-Split Rebranding</div><div class="fc-desc">When Hero and Honda split in 2011, Hero needed a new identity overnight. "Hum Mein Hai Hero" was gutsy — turning inward and saying "the hero was always us." This gave me the framework for my "India's First Mile" concept: the most powerful marketing Hero can do is hold up a mirror to its buyers and say — you are the story.</div></div>
+      <div class="fc-year">2011</div>
+    </div>
+  </div>
+  <footer><span class="ft-l">© 2025 Tanishq Kumar · Case Studies</span><div class="ft-r"><a href="#" onclick="goPage('campaigns');return false">Campaigns →</a></div></footer>
+</div>
+
+<!-- ═══════════ PAGE: CAMPAIGNS ═══════════ -->
+<div class="page" id="pg-campaigns">
+  <div class="camps-hero">
+    <div class="sec-tag rv"><em>//</em> 03 — Campaign Concepts</div>
+    <h2 class="sec-h rv">Spec Campaigns<br>for My Target Brands</h2>
+    <p class="sec-sub rv d1">Original campaign strategies built for KTM, Bajaj, and Hero — showing how I think as a brand marketer, not just a content creator.</p>
+  </div>
+  <div class="sec" style="background:var(--b3)">
+    <div class="brand-tabs">
+      <button class="btab ak" onclick="switchCamp('ktm',this)"><div class="bdot" style="background:var(--ktm)"></div>KTM India</button>
+      <button class="btab" onclick="switchCamp('bajaj',this)"><div class="bdot" style="background:var(--bajaj)"></div>Bajaj Auto</button>
+      <button class="btab" onclick="switchCamp('hero',this)"><div class="bdot" style="background:var(--hero)"></div>Hero MotoCorp</button>
+    </div>
+
+    <!-- KTM -->
+    <div class="camp-panel show" id="cp-ktm">
+      <div>
+        <div class="ci-outer rv"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/KTM_Duke_390_2013_01.jpg/1280px-KTM_Duke_390_2013_01.jpg" alt="KTM 390 Duke" onerror="this.parentElement.style.background='#1a1a1a'"/>
+          <div class="ci-label"><div class="cil-tag" style="color:var(--ktm)">Campaign Visual</div><div class="cil-title">KTM 390 Duke · Born to Race</div></div>
+        </div>
+        <div class="ci-outer2 rv d1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/KTM_990_SuperDuke_R.jpg/1280px-KTM_990_SuperDuke_R.jpg" alt="KTM SuperDuke" onerror="this.parentElement.style.background='#1a1a1a'"/>
+          <div class="ci2-label"><div class="ci2-eye" style="color:var(--ktm)">Aspirational Reference</div><div class="ci2-val">SuperDuke — the aspirational ladder I'd build content toward</div></div>
+        </div>
+      </div>
+      <div class="rv d1">
+        <div class="camp-h" style="color:var(--ktm)">BORN<br>TO RACE</div>
+        <div class="camp-tag">KTM 390 Duke · Youth Digital Campaign · India 2025</div>
+        <div class="camp-brief"><div class="cb-l">Strategic Insight</div><div class="cb-v">KTM's India content plays it safe with spec sheets and track footage. The real purchase trigger for 18–26 year-olds isn't performance data — it's identity. Sell the transformation, not the machine.</div></div>
+        <div class="camp-brief"><div class="cb-l">Core Message</div><div class="cb-v">"The 390 Duke isn't a step up. It's a transformation. You don't upgrade to it — you become it."</div></div>
+        <div class="camp-brief"><div class="cb-l">Target Audience</div><div class="cb-v">18–26 male riders in Tier 1 & 2 cities. Engineering students, first-job earners. Currently on 150–200cc, aspirationally reaching for 390cc. Influenced by motorsport, streetwear, and international bike culture.</div></div>
+        <div class="cw-title">4-Week Content Calendar</div>
+        <div class="cw-row"><div class="cw-lbl cw-k">Week 1</div><div class="cw-v">Teaser Reels — 5×15-sec anonymous rider clips, no branding. "Something is coming." Pure identity intrigue.</div></div>
+        <div class="cw-row"><div class="cw-lbl cw-k">Week 2</div><div class="cw-v">Identity carousels — "What kind of rider are you?" quiz format leading to Duke reveal. Maximum engagement.</div></div>
+        <div class="cw-row"><div class="cw-lbl cw-k">Week 3</div><div class="cw-v">YouTube hero film — 90-second first ride, urban, music-driven, no voice-over. UGC reaction push.</div></div>
+        <div class="cw-row"><div class="cw-lbl cw-k">Week 4</div><div class="cw-v">Micro-influencer campus takeovers (3 riders, 50–150K). Test ride events + LinkedIn SEO for engineering colleges.</div></div>
+      </div>
+    </div>
+
+    <!-- BAJAJ -->
+    <div class="camp-panel" id="cp-bajaj">
+      <div>
+        <div class="ci-outer rv"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Bajaj_Pulsar_NS200.jpg/1280px-Bajaj_Pulsar_NS200.jpg" alt="Bajaj Pulsar" onerror="this.parentElement.style.background='#0a0f1e'"/>
+          <div class="ci-label"><div class="cil-tag" style="color:var(--bajaj)">Campaign Visual</div><div class="cil-title">Bajaj Pulsar · The Original Bold</div></div>
+        </div>
+        <div class="ci-outer2 rv d1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Bajaj_Avenger_Street_220.jpg/1280px-Bajaj_Avenger_Street_220.jpg" alt="Bajaj Avenger" onerror="this.parentElement.style.background='#0a0f1e'"/>
+          <div class="ci2-label"><div class="ci2-eye" style="color:var(--bajaj)">Portfolio Context</div><div class="ci2-val">Avenger — lifestyle segment parallel content track</div></div>
+        </div>
+      </div>
+      <div class="rv d1">
+        <div class="camp-h" style="color:var(--bajaj)">THE<br>ORIGINAL<br>BOLD</div>
+        <div class="camp-tag">Bajaj Pulsar NS400 · Brand Repositioning · India 2025</div>
+        <div class="camp-brief"><div class="cb-l">Strategic Problem</div><div class="cb-v">The Pulsar name carries "dad's bike" perception even as the NS400 is a genuinely premium 400cc machine. Familiarity is the asset — not the enemy. Reposition without abandoning heritage.</div></div>
+        <div class="camp-brief"><div class="cb-l">Core Message</div><div class="cb-v">"The Pulsar didn't stand still. Did you?" — nostalgia + aspiration fused into one line. Reclaims heritage while signalling evolution.</div></div>
+        <div class="camp-brief"><div class="cb-l">Campaign Insight</div><div class="cb-v">Every Indian city kid grew up seeing Pulsars outside their window. That's not a weakness — it's the foundation of the boldest repositioning narrative in Indian motorcycling.</div></div>
+        <div class="cw-title">4-Phase Campaign</div>
+        <div class="cw-row"><div class="cw-lbl cw-b">Phase 1</div><div class="cw-v">Nostalgia UGC — "First Pulsar Memory" campaign. Massive free reach, deep emotional engagement from real buyers.</div></div>
+        <div class="cw-row"><div class="cw-lbl cw-b">Phase 2</div><div class="cw-v">Evolution series — 2004 Pulsar vs NS400 side-by-side. Data told as a character story, not a spec sheet.</div></div>
+        <div class="cw-row"><div class="cw-lbl cw-b">Phase 3</div><div class="cw-v">Track day events in 5 cities. Rider profile content — engineers, designers, creators. Not just racers.</div></div>
+        <div class="cw-row"><div class="cw-lbl cw-b">Phase 4</div><div class="cw-v">SEO content ownership — "NS400 vs [competitor]" comparison articles. Own the consideration stage in search.</div></div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="camp-panel" id="cp-hero">
+      <div>
+        <div class="ci-outer rv"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Hero_Splendor_Plus_i3S.jpg/1280px-Hero_Splendor_Plus_i3S.jpg" alt="Hero Splendor" onerror="this.parentElement.style.background='#0f0e00'"/>
+          <div class="ci-label"><div class="cil-tag" style="color:var(--hero)">Campaign Visual</div><div class="cil-title">Hero Splendor+ · India's First Mile</div></div>
+        </div>
+        <div class="ci-outer2 rv d1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Hero_Karizma_XMR_210.jpg/1280px-Hero_Karizma_XMR_210.jpg" alt="Hero Karizma" onerror="this.parentElement.style.background='#0f0e00'"/>
+          <div class="ci2-label"><div class="ci2-eye" style="color:var(--hero)">Premium Segment</div><div class="ci2-val">Karizma — premium content track to develop alongside mass market</div></div>
+        </div>
+      </div>
+      <div class="rv d1">
+        <div class="camp-h" style="color:var(--hero)">INDIA'S<br>FIRST<br>MILE</div>
+        <div class="camp-tag">Hero Splendor+ · Documentary Content Strategy · India 2025</div>
+        <div class="camp-brief"><div class="cb-l">Strategic Context</div><div class="cb-v">Hero sells more bikes than almost anyone on earth, but its digital content feels corporate and disconnected from actual buyers — the commuter, village businessman, delivery rider. A powerful human story going untold.</div></div>
+        <div class="camp-brief"><div class="cb-l">Core Message</div><div class="cb-v">"The Splendor doesn't just move you. It moves India." — connects a mass-market product to a national identity narrative.</div></div>
+        <div class="camp-brief"><div class="cb-l">Campaign Insight</div><div class="cb-v">Every Splendor is someone's first independence. Stop selling a motorcycle. Start documenting a movement.</div></div>
+        <div class="cw-title">4-Pillar Content Architecture</div>
+        <div class="cw-row"><div class="cw-lbl cw-h">Pillar 1</div><div class="cw-v">"First Mile" YouTube doc series — 6 episodes, one Splendor owner each. Farmer, nurse, student, delivery rider. Raw, real India.</div></div>
+        <div class="cw-row"><div class="cw-lbl cw-h">Pillar 2</div><div class="cw-v">Bilingual SEO hub — Hindi + English buyer guides targeting Tier 2/3 city search queries.</div></div>
+        <div class="cw-row"><div class="cw-lbl cw-h">Pillar 3</div><div class="cw-v">WhatsApp & vernacular social — regional language content for UP, Bihar, Rajasthan with local micro-influencers.</div></div>
+        <div class="cw-row"><div class="cw-lbl cw-h">Pillar 4</div><div class="cw-v">Dealer digital kit — monthly content bundles for 6,000+ dealers. 12 IG templates + WhatsApp scripts per month.</div></div>
+      </div>
+    </div>
+  </div>
+  <footer><span class="ft-l">© 2025 Tanishq Kumar · Campaign Concepts</span><div class="ft-r"><a href="#" onclick="goPage('guide');return false">Full Playbook →</a></div></footer>
+</div>
+
+<!-- ═══════════ PAGE: CONTENT GUIDE / PLAYBOOK ═══════════ -->
+<div class="page guide-page" id="pg-guide">
+  <div class="guide-hero">
+    <div class="sec-tag rv"><em>//</em> 04 — The Full Playbook</div>
+    <h2 class="sec-h rv">Content Strategy<br>Master Guide</h2>
+    <p class="sec-sub rv d1">Every campaign concept, case study to write, content piece to build, SEO keyword to target, caption to post, and brand application strategy — in one complete document.</p>
+  </div>
+
+  <!-- CH1: CAMPAIGNS -->
+  <div class="guide-sec rv">
+    <div class="ch-header"><div class="ch-num">// 01</div><div class="ch-title">Campaign Concepts to Build</div></div>
+    <div class="item-list">
+      <div class="item"><div><div class="item-brand ib-k">KTM India</div><div class="item-type">Social · Digital</div></div><div><div class="item-title">Born to Race — 390 Duke Identity Campaign</div><div class="item-desc">A 4-week Instagram + YouTube campaign targeting 18–26 year-old aspiring performance riders in Tier 1 & 2 cities. Week 1: anonymous teaser Reels. Week 2: identity carousels. Week 3: 90-second YouTube hero film. Week 4: 3 micro-influencer campus takeovers. Core insight: KTM's buyer wants transformation, not specs. Sell the identity, the bike follows.</div><div class="item-dels"><span class="del">4-Week Calendar</span><span class="del">5 Reel Scripts</span><span class="del">3 Carousels</span><span class="del">YT Film Brief</span><span class="del">Influencer Deck</span></div></div><div><div class="pp pp-now">Build Now</div><div class="effort">~3 days</div></div></div>
+      <div class="item"><div><div class="item-brand ib-k">KTM India</div><div class="item-type">Community · UGC</div></div><div><div class="item-title">First KTM — UGC Community Series</div><div class="item-desc">Ask KTM India Instagram followers: "Where were you when you first saw a KTM?" Build a UGC flywheel — reshare the best stories, run for 8 weeks with a track day prize for best submission. Zero production cost. Massive organic reach. Builds community equity no ad can replicate.</div><div class="item-dels"><span class="del">Campaign Brief</span><span class="del">Post Templates</span><span class="del">Prize Mechanic</span><span class="del">8-Week Calendar</span></div></div><div><div class="pp pp-month">This Month</div><div class="effort">~2 days</div></div></div>
+      <div class="item"><div><div class="item-brand ib-b">Bajaj Auto</div><div class="item-type">Repositioning · Brand</div></div><div><div class="item-title">The Original Bold — Pulsar NS400 Repositioning</div><div class="item-desc">Bajaj's NS400 deserves premium positioning but Pulsar carries affordable baggage. Campaign: "You grew up watching it. Now it's time to catch up." Phase 1 — nostalgia UGC. Phase 2 — evolution video. Phase 3 — 5-city track events filmed for YouTube. Phase 4 — SEO comparison content ownership.</div><div class="item-dels"><span class="del">Strategy Doc</span><span class="del">UGC Mechanic</span><span class="del">Evolution Video Brief</span><span class="del">5-City Event Plan</span></div></div><div><div class="pp pp-now">Build Now</div><div class="effort">~4 days</div></div></div>
+      <div class="item"><div><div class="item-brand ib-b">Bajaj Auto</div><div class="item-type">Product Launch</div></div><div><div class="item-title">CNG Revolution — Bajaj CNG Bike Launch</div><div class="item-desc">The real story of Bajaj's CNG bike isn't economy — it's innovation pride. "India made the world's first CNG motorcycle." Tap national pride + practical savings. YouTube explainer, LinkedIn PR for fleet buyers, Instagram for delivery rider segment, WhatsApp broadcast via dealerships. Align with Make in India narrative.</div><div class="item-dels"><span class="del">YouTube Script</span><span class="del">LinkedIn Content</span><span class="del">WhatsApp Broadcast</span><span class="del">Dealer Kit</span></div></div><div><div class="pp pp-month">This Month</div><div class="effort">~3 days</div></div></div>
+      <div class="item"><div><div class="item-brand ib-h">Hero MotoCorp</div><div class="item-type">Brand · Documentary</div></div><div><div class="item-title">India's First Mile — Splendor Human Stories</div><div class="item-desc">6-episode YouTube documentary series — one Splendor owner per episode. Farmer in UP, delivery rider in Mumbai, nursing student in Patna, shopkeeper in Rajasthan. Raw, minimal production, real people. This would be the most talked-about automotive content campaign in India if executed.</div><div class="item-dels"><span class="del">Series Bible</span><span class="del">6 Episode Treatments</span><span class="del">Casting Brief</span><span class="del">Distribution Plan</span></div></div><div><div class="pp pp-now">Build Now</div><div class="effort">~2 days</div></div></div>
+      <div class="item"><div><div class="item-brand ib-h">Hero MotoCorp</div><div class="item-type">Dealer Marketing</div></div><div><div class="item-title">6000 Dealers — Local Digital Activation</div><div class="item-desc">Hero's 6,000+ dealer network is an untapped content army. Create a "Hero Digital Dealer Kit" — monthly content bundle with 12 ready-to-post Instagram templates, 4 WhatsApp broadcast scripts, 2 local language video scripts, and a Google My Business guide. Distribute via regional WhatsApp groups. Scalable. Near-zero cost.</div><div class="item-dels"><span class="del">Content Kit Design</span><span class="del">12 IG Templates</span><span class="del">WhatsApp Scripts</span><span class="del">Rollout Plan</span></div></div><div><div class="pp pp-month">This Month</div><div class="effort">~3 days</div></div></div>
+    </div>
+  </div>
+
+  <!-- CH2: CASE STUDIES -->
+  <div class="guide-sec rv">
+    <div class="ch-header"><div class="ch-num">// 02</div><div class="ch-title">Case Studies to Write</div></div>
+    <div class="item-list">
+      <div class="item"><div><div class="item-brand ib-k">Xindus</div><div class="item-type">Revenue Growth</div></div><div><div class="item-title">₹6L → ₹8.5L/Week: The IndiaPost Revenue Story</div><div class="item-desc">Write as a 400-word structured case study: Situation (₹6L/week plateau) → Problem (low adoption) → Your Approach (discovery calls, redesigned outreach, WhatsApp campaigns, in-house creatives) → Result (₹8.5L/week in 30 days, 42% lift). Add a simple line chart. This is your single most powerful proof point for any marketing or growth role.</div><div class="item-dels"><span class="del">400-word write-up</span><span class="del">Revenue chart (Canva)</span><span class="del">WhatsApp template screenshot</span><span class="del">Campaign brief 1-pager</span></div></div><div><div class="pp pp-now">Build Now</div><div class="effort">~1 day</div></div></div>
+      <div class="item"><div><div class="item-brand ib-b">UNIVO</div><div class="item-type">Analytics</div></div><div><div class="item-title">12% → 20%: Rebuilding a Sales Funnel with Power BI</div><div class="item-desc">Data-driven case study: the brief (500+ counsellors, no visibility) → methodology (time & motion study, CRM pull, Power BI dashboard solo build) → insights (idle time as primary drag) → result (conversion 12% to 20%). Recreate dashboard screenshot in Canva with anonymised data if needed. Rarest thing in an Indian marketing portfolio.</div><div class="item-dels"><span class="del">Dashboard screenshot</span><span class="del">Funnel before/after chart</span><span class="del">Methodology write-up</span></div></div><div><div class="pp pp-now">Build Now</div><div class="effort">~1.5 days</div></div></div>
+      <div class="item"><div><div class="item-brand" style="color:var(--green)">AIIOS</div><div class="item-type">SEO · Content</div></div><div><div class="item-title">Page 1 in 6 Months: The SEO Content Engine I Built</div><div class="item-desc">Document your SEO strategy from scratch: keyword research methodology (SEMrush + Ahrefs + GSC workflow), content calendar structure, types of articles that performed best, traffic growth curve. Screenshot your GSC performance report — even with domain blurred. Include one sample article brief to show content planning process.</div><div class="item-dels"><span class="del">GSC traffic screenshot</span><span class="del">Keyword research sheet</span><span class="del">Sample article brief</span><span class="del">Top-ranking article links</span></div></div><div><div class="pp pp-now">Build Now</div><div class="effort">~1 day</div></div></div>
+    </div>
+  </div>
+
+  <!-- CH3: CONTENT TO CREATE -->
+  <div class="guide-sec rv">
+    <div class="ch-header"><div class="ch-num">// 03</div><div class="ch-title">Content to Create & Publish</div></div>
+    <div class="item-list">
+      <div class="item"><div><div class="item-brand ib-k">KTM</div><div class="item-type">Visual · Canva</div></div><div><div class="item-title">5 KTM Campaign Creatives — Ad Mockups</div><div class="item-desc">Design 5 creatives in Canva: Instagram feed post (dark bg, orange accent, bold headline), Story ad (countdown format), print-style ad (full bleed, one line of copy), YouTube thumbnail, LinkedIn banner. Use KTM brand colours: orange #FF5500, black, white. Add as a "Creative Work" section in your portfolio.</div><div class="item-dels"><span class="del">IG Feed Post</span><span class="del">Story Ad</span><span class="del">Print Ad</span><span class="del">YT Thumbnail</span><span class="del">LinkedIn Banner</span></div></div><div><div class="pp pp-now">Build Now</div><div class="effort">~1 day</div></div></div>
+      <div class="item"><div><div class="item-brand ib-b">Bajaj</div><div class="item-type">Visual · Canva</div></div><div><div class="item-title">Bajaj NS400 Visual Identity Moodboard</div><div class="item-desc">Create a brand moodboard for the NS400: colour palette (deep navy + electric blue + white), typography (condensed bold display + clean sans body), photography style (urban grit, real roads), tone of voice ("earned power"). Add 3 ad mockups in this style. Shows creative direction thinking beyond making posts.</div><div class="item-dels"><span class="del">Moodboard PDF</span><span class="del">Colour + Type Guide</span><span class="del">3 Ad Mockups</span><span class="del">TOV Sample Copy</span></div></div><div><div class="pp pp-month">This Month</div><div class="effort">~1.5 days</div></div></div>
+      <div class="item"><div><div class="item-brand ib-h">Hero</div><div class="item-type">Visual + Copy</div></div><div><div class="item-title">Hero Splendor — Vernacular Content Pack</div><div class="item-desc">Create a bilingual (Hindi + English) content pack: 3 Instagram posts in Hindi with English captions, 1 WhatsApp broadcast in Hindi, and a simple dealer social kit with 4 customisable templates. Demonstrates understanding of Hero's actual market — rural and semi-urban India. If you're applying to Hero, this one deliverable will get you to an interview.</div><div class="item-dels"><span class="del">3 Hindi/English Posts</span><span class="del">WhatsApp Script</span><span class="del">Dealer Template Kit</span></div></div><div><div class="pp pp-month">This Month</div><div class="effort">~2 days</div></div></div>
+      <div class="item"><div><div class="item-brand" style="color:var(--green)">Personal</div><div class="item-type">Blog · SEO</div></div><div><div class="item-title">5 SEO Articles for Your Personal Moto Blog</div><div class="item-desc">Publish on Medium or Substack. Articles: (1) "Best 250cc bikes in India 2025", (2) "KTM 390 Duke ownership review", (3) "Why Royal Enfield's brand strategy is the smartest in Indian motorcycling", (4) "Bajaj NS400 vs KTM 390 Duke — which to actually buy?", (5) "How Hero is quietly becoming India's most important EV company". Each 900–1,200 words.</div><div class="item-dels"><span class="del">5 × 1000-word articles</span><span class="del">Published links</span><span class="del">Medium/Substack profile</span></div></div><div><div class="pp pp-quarter">This Quarter</div><div class="effort">~3 weeks</div></div></div>
+      <div class="item"><div><div class="item-brand" style="color:var(--green)">LinkedIn</div><div class="item-type">Thought Leadership</div></div><div><div class="item-title">8-Post LinkedIn Content Series</div><div class="item-desc">Week 1: Bajaj repositioning lesson. Week 2: What 6 months of B2B outreach taught me about campaign failure. Week 3: KTM campaign teardown. Week 4: The ₹6L to ₹8.5L story. Week 5: Hero's dealer network as untapped content army. Week 6: Great automotive copywriting examples. Week 7: SEO lesson from AIIOS. Week 8: Portfolio announcement. 150–250 words each.</div><div class="item-dels"><span class="del">8 drafted posts</span><span class="del">Posting calendar</span></div></div><div><div class="pp pp-ongoing">Ongoing</div><div class="effort">1 post/week</div></div></div>
+    </div>
+  </div>
+
+  <!-- CH4: SEO KEYWORDS -->
+  <div class="guide-sec rv">
+    <div class="ch-header"><div class="ch-num">// 04</div><div class="ch-title">SEO Keywords to Target</div></div>
+    <p style="font-size:.84rem;color:var(--w2);margin-bottom:1.2rem;font-weight:300">Target these in your personal blog articles. High volume, strong buyer intent, achievable with quality content.</p>
+    <div class="kw-wrap">
+      <table class="kw-table">
+        <thead><tr><th>Keyword</th><th>Volume</th><th>Intent</th><th>Article Type</th><th>Target Brand</th></tr></thead>
+        <tbody>
+          <tr><td>Best 250cc bikes in India 2025</td><td class="vol-h">Very High</td><td>Buyer</td><td>Comparison Guide</td><td>KTM / Bajaj</td></tr>
+          <tr><td>KTM 390 Duke vs Bajaj NS400</td><td class="vol-h">High</td><td>Buyer</td><td>Head-to-Head Review</td><td>KTM + Bajaj</td></tr>
+          <tr><td>Best commuter bike under ₹1 lakh India</td><td class="vol-h">Very High</td><td>Buyer</td><td>Buyer Guide</td><td>Hero</td></tr>
+          <tr><td>Bajaj Pulsar NS400 review India</td><td class="vol-m">Medium</td><td>Research</td><td>Long-form Review</td><td>Bajaj</td></tr>
+          <tr><td>Hero Splendor vs Honda Shine 2025</td><td class="vol-h">High</td><td>Buyer</td><td>Comparison</td><td>Hero</td></tr>
+          <tr><td>KTM 390 Duke ownership experience</td><td class="vol-m">Medium</td><td>Research</td><td>Owner Review</td><td>KTM</td></tr>
+          <tr><td>Best motorcycle for daily office commute India</td><td class="vol-h">High</td><td>Buyer</td><td>Guide</td><td>Hero / Bajaj</td></tr>
+          <tr><td>Royal Enfield vs KTM which to buy</td><td class="vol-h">High</td><td>Buyer</td><td>Brand Comparison</td><td>KTM</td></tr>
+          <tr><td>Bajaj CNG motorcycle mileage real world</td><td class="vol-m">Medium</td><td>Research</td><td>Review/Test</td><td>Bajaj</td></tr>
+          <tr><td>Hero MotoCorp electric bike India 2025</td><td class="vol-m">Medium</td><td>Research</td><td>News + Analysis</td><td>Hero</td></tr>
+          <tr><td>Best bike under 2 lakh in India 2025</td><td class="vol-h">Very High</td><td>Buyer</td><td>Roundup</td><td>All Brands</td></tr>
+          <tr><td>KTM Duke 390 on highway experience</td><td class="vol-l">Low-Med</td><td>Research</td><td>Experience Post</td><td>KTM</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip tg"><div class="tip-lbl">Pro Strategy</div><div class="tip-body">Start with "KTM 390 Duke vs Bajaj NS400" — it targets buyers of both brands simultaneously, has high volume, and positions you as a credible voice on the two companies you most want to work at. This article alone, if it ranks, becomes a powerful calling card in any application.</div></div>
+  </div>
+
+  <!-- CH5: CAPTION LIBRARY -->
+  <div class="guide-sec rv">
+    <div class="ch-header"><div class="ch-num">// 05</div><div class="ch-title">Sample Caption Library</div></div>
+    <p style="font-size:.84rem;color:var(--w2);margin-bottom:1.2rem;font-weight:300">Use as starting points. Adapt the voice, add specifics, make them yours. Each caption shows a different emotional register — range matters.</p>
+    <div class="cap-card rv"><div class="cap-brand ib-k">KTM India · Aspirational</div><div class="cap-concept">Post concept: Close-up of the Duke's headlight cluster, city lights blurred in background</div><div class="cap-body">Some bikes get you from A to B.<br>The Duke gets you from who you were to who you're becoming.<br><br>The 390 doesn't need a racetrack to prove itself.<br>It just needs a road. Any road.<br><br>Ready to race. Ready for anything.</div><div class="cap-tags">#KTM390Duke #KTMIndia #ReadyToRace #BikeLife #PerformanceRiding #KTMDuke #MotoIndia #RideKTM</div></div>
+    <div class="cap-card rv"><div class="cap-brand ib-k">KTM India · Community</div><div class="cap-concept">Post concept: Group of riders at a chai stop on a highway</div><div class="cap-body">The best part of any ride isn't the destination.<br>It's the story you're telling at the chai stall when you get there.<br><br>Drop your best ride story in the comments. 👇<br>Best one gets featured on our page this weekend.</div><div class="cap-tags">#KTMCommunity #KTMIndia #RidersOfInstagram #MotoTribe #IndiaBikers #KTMFamily #WeekendRide</div></div>
+    <div class="cap-card rv"><div class="cap-brand ib-b">Bajaj Pulsar · Nostalgic + Aspirational</div><div class="cap-concept">Post concept: Side-by-side — original 2001 Pulsar silhouette vs NS400</div><div class="cap-body">You grew up watching it outside your window.<br>Now it's waiting for you in the showroom.<br><br>The Pulsar didn't stand still.<br>Did you?<br><br>NS400. The original, evolved.</div><div class="cap-tags">#BajajPulsar #NS400 #PulsarNS400 #TheOriginalBold #BajajAuto #IndiaBikes #PerformanceBike #EvolvedLegacy</div></div>
+    <div class="cap-card rv"><div class="cap-brand ib-b">Bajaj Pulsar · Product Feature</div><div class="cap-concept">Post concept: NS400 on an empty state highway at golden hour</div><div class="cap-body">373.3cc. 40bhp. 35Nm.<br>Numbers that don't mean much until you're doing 120 on an empty NH and every number suddenly makes complete sense.<br><br>The NS400. Performance you feel before you read the spec sheet.</div><div class="cap-tags">#PulsarNS400 #BajajPulsar #400cc #SportsBike #IndianBikes #BajajAuto #SpeedAndStyle #MotoLife</div></div>
+    <div class="cap-card rv"><div class="cap-brand ib-h">Hero MotoCorp · Emotional</div><div class="cap-concept">Post concept: Early morning, a delivery rider on a Splendor, empty streets</div><div class="cap-body">5:30 AM. The city is still asleep.<br>He isn't.<br><br>Every delivery starts here. Every dream does too.<br><br>The Splendor doesn't just move him.<br>It moves his family forward.<br><br>India's most trusted bike. For a reason.</div><div class="cap-tags">#HeroSplendor #SplendorPlus #HeroMotoCorp #IndiaKiBike #MoveForward #HeroIndia #EveryRide #DreamBig</div></div>
+  </div>
+
+  <!-- CH6: HOW TO APPLY -->
+  <div class="guide-sec rv">
+    <div class="ch-header"><div class="ch-num">// 06</div><div class="ch-title">How to Apply to Each Brand</div></div>
+    <div class="bs-wrap">
+      <table class="bs-table">
+        <thead><tr><th>Brand</th><th>Lead With</th><th>Avoid Saying</th><th>Your Strongest Card</th></tr></thead>
+        <tbody>
+          <tr><td class="ib-k">KTM</td><td>Identity-led campaign thinking. Performance marketing numbers. Youth digital expertise. Your "Born to Race" concept.</td><td>"Affordable" or "value for money." KTM is premium. Don't talk price, talk transformation.</td><td>The 390 Duke campaign concept + KTM community UGC idea. These show you understand their buyer deeply.</td></tr>
+          <tr><td class="ib-b">Bajaj</td><td>Your revenue numbers (₹6L→₹8.5L). Repositioning strategy thinking. CNG bike innovation narrative. Data-led approach.</td><td>Don't open with "I love Pulsar since childhood" — everyone says that. Lead with the strategic insight about brand perception lag.</td><td>The "Original Bold" repositioning concept + the UNIVO conversion case study. Shows both brand and analytical thinking.</td></tr>
+          <tr><td class="ib-h">Hero</td><td>SEO expertise (Hero's biggest digital gap). Mass market content understanding. Vernacular content capability. Dealer co-marketing idea.</td><td>Don't lead with creative/aesthetic portfolio — Hero's primary gap is reach and SEO, not visual creativity.</td><td>The SEO case study from AIIOS + the "India's First Mile" documentary concept. They need exactly this combination.</td></tr>
+          <tr><td style="color:var(--w3)">Agencies</td><td>Show range across brands. Revenue-proven campaign work. Client relationship management at Xindus. Content strategy depth.</td><td>Don't make it all automotive — agencies need versatility. Lead with Xindus + AIIOS, then show automotive concepts as passion work.</td><td>The full portfolio as a whole — SEO + CRM analytics + creative campaign concepts is exactly what agencies hire for.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><div class="tip-lbl">The Single Most Important Thing</div><div class="tip-body">Before sending any application, find the specific hiring manager on LinkedIn. Personalise your cover message with one observation about their brand's current marketing that only someone who deeply follows the company would notice. At KTM: mention their social content strategy gap. At Bajaj: mention the NS400 perception challenge. At Hero: mention the vernacular digital opportunity. This one personalisation will get your portfolio opened when everyone else's is ignored.</div></div>
+  </div>
+  <footer><span class="ft-l">© 2025 Tanishq Kumar · Content Strategy Playbook</span><div class="ft-r"><a href="#" onclick="goPage('resume');return false">Resume →</a></div></footer>
+</div>
+
+<!-- ═══════════ PAGE: RESUME ═══════════ -->
+<div class="page" id="pg-resume">
+  <div class="sec" style="background:var(--b2);border-bottom:1px solid var(--bdr)">
+    <div class="sec-tag rv"><em>//</em> 06 — Resume Impact Statements</div>
+    <h2 class="sec-h rv">10 Bullets.<br>All Real.</h2>
+    <p class="sec-sub rv d1">Every number is real. Every result is verifiable. No padding, no filler.</p>
+  </div>
+  <div class="bullets-grid">
+    <div class="bcrd rv" data-n="01"><div class="bcrd-co ib-k">Xindus Trade Networks · Revenue</div><p class="bcrd-txt">Took full ownership of IndiaPost × Xindus partnership at ₹6L/week plateau — redesigned client activation cadence and scaled revenue to <strong>₹8.5L/week in 30 days, a 42% growth lift.</strong></p><div class="bcrd-kpi bkpi-k">₹6L → ₹8.5L per week · 42% lift</div></div>
+    <div class="bcrd rv d1" data-n="02"><div class="bcrd-co ib-k">Xindus Trade Networks · CRM</div><p class="bcrd-txt">Reactivated churned B2B clients via structured HubSpot outreach sequences, consistently hitting <strong>50 activations/month</strong> while surfacing service pain points that informed product improvements.</p><div class="bcrd-kpi bkpi-k">50 activations/month · HubSpot CRM</div></div>
+    <div class="bcrd rv" data-n="03"><div class="bcrd-co ib-k">Xindus Trade Networks · Creative</div><p class="bcrd-txt">Independently designed creatives and ran WhatsApp marketing campaigns for IndiaPost partnership, contributing directly to <strong>₹3.5L in attributed revenue</strong> and the ₹6L → ₹8.5L/week trajectory.</p><div class="bcrd-kpi bkpi-k">₹3.5L revenue · end-to-end creative ownership</div></div>
+    <div class="bcrd rv d1" data-n="04"><div class="bcrd-co ib-k">Xindus Trade Networks · Tooling</div><p class="bcrd-txt">Built Periscope automated ticketing for CS team and independently deployed a rates calculator + compliance dashboard on <strong>Netlify — zero dev budget, no technical background.</strong></p><div class="bcrd-kpi bkpi-k">3 tools built · Netlify deployed · ₹0 cost</div></div>
+    <div class="bcrd rv" data-n="05"><div class="bcrd-co ib-k">Xindus Trade Networks · Strategy</div><p class="bcrd-txt">Built a <strong>multi-platform content marketing strategy</strong> across LinkedIn, YouTube, Instagram, Reddit, and Quora — improving brand visibility and driving measurable B2B and B2C customer engagement uplift.</p><div class="bcrd-kpi bkpi-k">5 platforms · B2B + B2C strategy</div></div>
+    <div class="bcrd rv d1" data-n="06"><div class="bcrd-co ib-b">UNIVO EdTech · Analytics</div><p class="bcrd-txt">Sole-built a real-time Power BI dashboard tracking lead-to-conversion across 500+ counsellors, driving conversion rate from <strong>12% to 20% — a 67% relative uplift.</strong></p><div class="bcrd-kpi bkpi-b">12% → 20% · 67% relative lift</div></div>
+    <div class="bcrd rv" data-n="07"><div class="bcrd-co ib-b">UNIVO EdTech · Efficiency</div><p class="bcrd-txt">Conducted time & motion study across counsellor workflow — recommendations implemented <strong>reduced idle time from 20% to under 10%</strong>, doubling productive selling hours per counsellor.</p><div class="bcrd-kpi bkpi-b">Idle time: 20% → under 10%</div></div>
+    <div class="bcrd rv d1" data-n="08"><div class="bcrd-co ib-b">UNIVO EdTech · AI & Process</div><p class="bcrd-txt">Proposed an <strong>AI-driven onboarding automation workflow</strong>, identifying 4 pipeline stages where automation would cut lag time and increase conversion probability.</p><div class="bcrd-kpi bkpi-b">AI workflow design · onboarding TAT reduction</div></div>
+    <div class="bcrd rv" data-n="09"><div class="bcrd-co bkpi-g">AIIOS · SEO</div><p class="bcrd-txt">Engineered full-funnel SEO strategy (SEMrush, Ahrefs, GSC) — <strong>100+ optimised articles, ~20% traffic growth in 6 months, Page 1 rankings across 15+ competitive keywords.</strong></p><div class="bcrd-kpi bkpi-g">100+ articles · 20% traffic growth · Page 1</div></div>
+    <div class="bcrd rv d1" data-n="10"><div class="bcrd-co bkpi-g">AIIOS · National Press</div><p class="bcrd-txt">Produced press releases and editorial content <strong>published on ABP, Times Now, and MSN</strong> — translating niche technical topics into mass-market digital narratives at scale.</p><div class="bcrd-kpi bkpi-g">ABP · Times Now · MSN · Published</div></div>
+  </div>
+  <footer><span class="ft-l">© 2025 Tanishq Kumar · Resume</span><div class="ft-r"><a href="#" onclick="goPage('contact');return false">Contact →</a></div></footer>
+</div>
+
+<!-- ═══════════ PAGE: CONTACT ═══════════ -->
+<div class="page" id="pg-contact">
+  <!-- BRAND TEARDOWN -->
+  <div class="sec" style="background:var(--black);border-bottom:1px solid var(--bdr)">
+    <div class="sec-tag rv"><em>//</em> 07 — Strategic Brand Analysis</div>
+    <h2 class="sec-h rv">Brand Teardown</h2>
+    <p class="sec-sub rv d1">My honest strategic read on the three brands I want to work with.</p>
+    <div class="tear-grid">
+      <div class="tc tk rv"><div class="tc-name ib-k">KTM</div><div class="tc-pos">Performance · Youth Identity</div><div class="tc-row"><div class="tc-lbl lg">What's Working</div><div class="tc-val">"Ready to Race" is a global identity masterclass. Strong aspirational pull in Tier 1 cities. Duke 390 is genuinely world-class hardware that competes internationally.</div></div><div class="tc-row"><div class="tc-lbl lr">The Gap</div><div class="tc-val">India content is spec-heavy and emotionally flat. Track footage doesn't reach buyers who'll never see a racetrack. Vernacular content: near zero.</div></div><div class="tc-move k"><div class="tc-move-lbl k">My Day-One Move</div><div class="tc-move-val">A "First KTM" UGC series on Instagram. Real riders. Real cities. No racetrack required. Community equity no paid ad can buy.</div></div></div>
+      <div class="tc tb rv d1"><div class="tc-name ib-b">BAJAJ</div><div class="tc-pos">Performance Value · Mass Premium</div><div class="tc-row"><div class="tc-lbl lg">What's Working</div><div class="tc-val">Unmatched distribution and trust. Pulsar is India's most recognised performance brand name. NS400 punches well above its price point.</div></div><div class="tc-row"><div class="tc-lbl lr">The Gap</div><div class="tc-val">Brand perception hasn't kept up with product evolution. "Pulsar" carries affordable baggage when NS400 deserves premium positioning.</div></div><div class="tc-move b"><div class="tc-move-lbl b">My Day-One Move</div><div class="tc-move-val">Launch an NS400 comparison content series — SEO-optimised, YouTube + blog. Own every keyword the buyer searches before purchase.</div></div></div>
+      <div class="tc th rv d2"><div class="tc-name ib-h">HERO</div><div class="tc-pos">Trusted Mass Market · India's Commuter</div><div class="tc-row"><div class="tc-lbl lg">What's Working</div><div class="tc-val">Scale no Indian brand can match. 6,000+ dealers. Deep trust in rural and semi-urban India. "Hum Mein Hai Hero" proved they can do identity-level brand work.</div></div><div class="tc-row"><div class="tc-lbl lr">The Gap</div><div class="tc-val">Digital content is corporate and disconnected from actual buyers. No strong SEO for the keywords their buyers actually use.</div></div><div class="tc-move h"><div class="tc-move-lbl h">My Day-One Move</div><div class="tc-move-val">A Hindi + English SEO content hub targeting Tier 2/3 city queries. "Best mileage bike under ₹80,000." Rank for what Hero's buyers actually type.</div></div></div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="skills-wrap">
+    <div class="sk-l">
+      <div class="sec-tag"><em>//</em> Skills</div>
+      <h2 class="sec-h rv" style="font-size:clamp(2rem,4vw,3.5rem);margin-bottom:1.5rem">Capability<br>Stack</h2>
+      <div class="skill-row rv"><div class="skill-head"><span class="sname">SEO & Content Strategy</span><span class="spct">92%</span></div><div class="s-track"><div class="s-fill" style="width:92%"></div></div></div>
+      <div class="skill-row rv d1"><div class="skill-head"><span class="sname">Campaign Management & Growth</span><span class="spct">88%</span></div><div class="s-track"><div class="s-fill sf-b" style="width:88%"></div></div></div>
+      <div class="skill-row rv d2"><div class="skill-head"><span class="sname">Brand Storytelling & Copywriting</span><span class="spct">85%</span></div><div class="s-track"><div class="s-fill" style="width:85%"></div></div></div>
+      <div class="skill-row rv"><div class="skill-head"><span class="sname">CRM & Analytics (HubSpot, Power BI)</span><span class="spct">82%</span></div><div class="s-track"><div class="s-fill sf-b" style="width:82%"></div></div></div>
+      <div class="skill-row rv d1"><div class="skill-head"><span class="sname">Automotive Industry Knowledge</span><span class="spct">90%</span></div><div class="s-track"><div class="s-fill sf-h" style="width:90%"></div></div></div>
+      <div class="skill-row rv d2"><div class="skill-head"><span class="sname">Creative Direction & Visual Design</span><span class="spct">78%</span></div><div class="s-track"><div class="s-fill" style="width:78%"></div></div></div>
+      <div class="tool-grid rv">
+        <div class="tool-c">SEMrush</div><div class="tool-c">Ahrefs</div><div class="tool-c">HubSpot</div><div class="tool-c">Power BI</div><div class="tool-c">Canva</div><div class="tool-c">GSC</div><div class="tool-c">Meta Ads</div><div class="tool-c">Google Ads</div><div class="tool-c">Periscope</div><div class="tool-c">Netlify</div><div class="tool-c">WhatsApp</div><div class="tool-c">Excel</div>
+      </div>
+    </div>
+    <div class="sk-r">
+      <div class="sec-tag"><em>//</em> Education</div>
+      <div class="edu-row rv"><div class="edu-t">MBA — Marketing & Business Analytics</div><div class="edu-s">Delhi Technological University · 7.7 CGPA · Aug 2024 – Mar 2026</div></div>
+      <div class="edu-row rv d1"><div class="edu-t">Google Ads Certification</div><div class="edu-s">Coursera · Verified</div></div>
+      <div class="edu-row rv d2"><div class="edu-t">Digital Marketing Certification</div><div class="edu-s">Simplilearn · Verified</div></div>
+      <div class="edu-row rv" style="border-color:var(--ktm)"><div class="edu-t" style="color:var(--ktm)">Recommended Next</div><div class="edu-s">Meta Blueprint · GA4 Certification · HubSpot Content Marketing · IIM Digital Marketing</div></div>
+      <div style="margin-top:2rem" class="rv">
+        <div class="sec-tag"><em>//</em> Currently Targeting</div>
+        <div style="display:flex;flex-direction:column;gap:1px;background:var(--bdr);border:1px solid var(--bdr);margin-top:1rem">
+          <div style="background:var(--b2);padding:.9rem 1.2rem;display:flex;align-items:center;gap:.9rem"><div style="width:7px;height:7px;border-radius:50%;background:var(--ktm);flex-shrink:0"></div><div style="font-family:var(--mono);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase">KTM India — Brand & Digital Marketing</div></div>
+          <div style="background:var(--b2);padding:.9rem 1.2rem;display:flex;align-items:center;gap:.9rem"><div style="width:7px;height:7px;border-radius:50%;background:var(--bajaj);flex-shrink:0"></div><div style="font-family:var(--mono);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase">Bajaj Auto — Content Strategy / Brand</div></div>
+          <div style="background:var(--b2);padding:.9rem 1.2rem;display:flex;align-items:center;gap:.9rem"><div style="width:7px;height:7px;border-radius:50%;background:var(--hero);flex-shrink:0"></div><div style="font-family:var(--mono);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase">Hero MotoCorp — Digital & SEO Marketing</div></div>
+          <div style="background:var(--b2);padding:.9rem 1.2rem;display:flex;align-items:center;gap:.9rem"><div style="width:7px;height:7px;border-radius:50%;background:var(--w3);flex-shrink:0"></div><div style="font-family:var(--mono);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase">Top Agencies — Dentsu / WATConsult / iProspect</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="ct-wrap">
+    <div class="ct-l">
+      <div class="sec-tag"><em>//</em> 08 — Let's Work Together</div>
+      <h2 class="sec-h" style="font-size:clamp(2.8rem,5vw,5rem)">Open<br>For<br>Roles</h2>
+      <p style="font-size:.92rem;font-weight:300;color:var(--w2);max-width:360px;line-height:1.85;margin-top:1rem;position:relative;z-index:1">Available for full-time marketing, brand, and advertising roles — with a strong preference for Bajaj Auto, KTM India, Hero MotoCorp, and agencies that service India's automotive sector.</p>
+      <a href="mailto:ktanishqq17@gmail.com" class="btn btn-primary" style="margin-top:2rem;position:relative;z-index:1">Send Me a Message →</a>
+    </div>
+    <div class="ct-r">
+      <a href="mailto:ktanishqq17@gmail.com" class="ct-link"><span class="ctl-lbl">Email</span><span class="ctl-val">ktanishqq17@gmail.com</span><span class="ctl-arr">→</span></a>
+      <a href="https://linkedin.com/in/tanishq-kumar" target="_blank" class="ct-link"><span class="ctl-lbl">LinkedIn</span><span class="ctl-val">linkedin.com/in/tanishq-kumar</span><span class="ctl-arr">→</span></a>
+      <a href="tel:+919818492508" class="ct-link"><span class="ctl-lbl">Phone</span><span class="ctl-val">+91 98184 92508</span><span class="ctl-arr">→</span></a>
+      <div class="ct-link" style="pointer-events:none"><span class="ctl-lbl">Location</span><span class="ctl-val">New Delhi, India</span></div>
+      <div class="status-row">
+        <div class="st-cell"><div class="st-v" style="color:var(--ktm)">Open</div><div class="st-l">To Opportunities</div></div>
+        <div class="st-cell"><div class="st-v">2026</div><div class="st-l">MBA Completion</div></div>
+        <div class="st-cell"><div class="st-v" style="color:var(--bajaj)">Delhi</div><div class="st-l">Based In</div></div>
+        <div class="st-cell"><div class="st-v" style="color:var(--hero)">7.7</div><div class="st-l">CGPA · DTU</div></div>
+      </div>
+    </div>
+  </div>
+  <footer><span class="ft-l">© 2025 Tanishq Kumar · Marketing & Brand Portfolio · New Delhi</span><div class="ft-r"><a href="#" onclick="goPage('home');return false">Back to Top</a></div></footer>
+</div>
+
+<script>
+/* ─ CURSOR ─ */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+if(window.matchMedia('(hover:hover)').matches){
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+  (function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';ring.style.width='50px';ring.style.height='50px'});
+    el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='34px';ring.style.height='34px'});
+  });
+}
+
+/* ─ LOADER ─ */
+let p=0;
+const ldTxt=document.getElementById('ld-txt');
+const words=['Initialising','Loading','Building','Igniting','Ready'];
+const lt=setInterval(()=>{
+  p=Math.min(p+Math.floor(Math.random()*12)+5,100);
+  ldTxt.textContent=words[Math.min(Math.floor(p/22),4)];
+  if(p>=100){clearInterval(lt);setTimeout(()=>{document.getElementById('loader').classList.add('out');startCounters();animSkills();},350)}
+},90);
+
+/* ─ PAGE ROUTING ─ */
+const pages=['home','cases','campaigns','guide','resume','contact'];
+function goPage(id){
+  pages.forEach(p=>{
+    document.getElementById('pg-'+p).classList.remove('active');
+  });
+  document.getElementById('pg-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+  // nav active state
+  document.querySelectorAll('[data-page]').forEach(a=>{
+    a.classList.toggle('active',a.dataset.page===id);
+  });
+  // re-trigger reveals on new page
+  setTimeout(()=>{
+    document.querySelectorAll('#pg-'+id+' .rv:not(.on)').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('on'),i*50);
+    });
+    animSkills();
+  },50);
+}
+
+/* ─ MOBILE NAV ─ */
+function toggleMob(){
+  const h=document.getElementById('ham'),m=document.getElementById('mob-nav');
+  h.classList.toggle('open');m.classList.toggle('open');
+  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+}
+function closeMob(){
+  document.getElementById('ham').classList.remove('open');
+  document.getElementById('mob-nav').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ─ COUNTERS ─ */
+function startCounters(){
+  document.querySelectorAll('.cnt').forEach(el=>{
+    const t=+el.dataset.t;let c=0;
+    const step=Math.ceil(t/50);
+    const iv=setInterval(()=>{c=Math.min(c+step,t);el.textContent=c;if(c>=t)clearInterval(iv)},28);
+  });
+}
+
+/* ─ SKILL BARS ─ */
+function animSkills(){
+  document.querySelectorAll('.s-fill').forEach(el=>el.style.transform='scaleX(1)');
+}
+
+/* ─ SCROLL REVEAL ─ */
+const rvObs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*55);rvObs.unobserve(e.target)}
+  });
+},{threshold:.08});
+function initReveal(){document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el))}
+initReveal();
+
+/* ─ CAMPAIGN TABS ─ */
+function switchCamp(brand,btn){
+  document.querySelectorAll('.camp-panel').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.btab').forEach(b=>b.className='btab');
+  document.getElementById('cp-'+brand).classList.add('show');
+  btn.classList.add('a'+brand[0]);
+  // reveal new panel content
+  setTimeout(()=>{
+    document.querySelectorAll('#cp-'+brand+' .rv:not(.on)').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('on'),i*60);
+    });
+  },50);
+}
+
+/* ─ HAMBURGER: show on mobile ─ */
+function checkNav(){
+  const ham=document.getElementById('ham');
+  const nc=document.querySelector('.nav-center');
+  if(window.innerWidth<=768){ham.style.display='flex';nc.style.display='none'}
+  else{ham.style.display='none';nc.style.display='flex';closeMob()}
+}
+checkNav();
+window.addEventListener('resize',checkNav);
+</script>
+</body>
+</html>
